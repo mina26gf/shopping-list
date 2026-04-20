@@ -26,6 +26,15 @@ def mark_as_bought(item_name):
     with open(FILE_NAME, "w", encoding="utf-8") as file:
         file.writelines(updated_lines)
 
+def sort_list():
+    with open(FILE_NAME, "r", encoding="utf-8") as file:
+        lines = file.readlines()
+
+    lines.sort(key=lambda x: x.lower())
+
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
+        file.writelines(lines)
+
 
 def main():
     while True:
@@ -33,6 +42,7 @@ def main():
         print("2 - Pokaż listę")
         print("3 - Oznacz jako kupiony")
         print("4 - Wyjście")
+        print("5 - Sortuj listę")
 
         choice = input("Wybierz opcję: ")
 
@@ -46,6 +56,8 @@ def main():
             mark_as_bought(item)
         elif choice == "4":
             break
+        elif choice == "5":
+            sort_list()
         else:
             print("Niepoprawna opcja.")
 
